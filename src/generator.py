@@ -2,8 +2,14 @@
 import requests
 import re
 import json
+
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL_NAME = "qwen2.5:3b-instruct"
+
+# Model used to evaluate retrieved evidence
+EVALUATOR_MODEL = "qwen2.5:7b-instruct"
+
+# Model used to generate final answers
+GENERATOR_MODEL = "qwen2.5:3b-instruct"
 
 
 def build_context(retrieved_chunks):
@@ -108,48 +114,138 @@ def validate_citations(answer, retrieved_chunks):
     return answer
 
 
-def check_evidence_sufficiency(question, context):
+
+def check_evidence_sufficiency(question, context,model_name=None):
     """
-    Ask the LLM whether the retrieved context contains
-    sufficient evidence to answer the question.
-    Fail closed if the check is uncertain or fails.
+    Evaluate whether retrieved evidence supports an answer.
+    Accept explicit evidence, reasonable paraphrases and
+    qualified answers. Fail closed if evaluation fails.
     """
 
     prompt = f"""
-You are an evidence-sufficiency evaluator.
+You are a strict but fair evidence evaluator for a RAG system.
 
-Determine whether the supplied context contains enough
-direct evidence to answer the question accurately.
+Determine whether the retrieved evidence contains enough
+information to produce an accurate, grounded answer.
 
-Rules:
-1. Topical relevance is NOT sufficient.
-2. Do not use your general knowledge.
-3. Exact numbers, account details, dates, and names
-   must actually appear in the evidence.
-4. Do not assume private motives or intentions.
-5. Do not claim complete or exhaustive information
-   when the context only contains partial records.
-6. If any essential part of the question cannot be
-   answered from the context, mark it insufficient.
-7. Be conservative when uncertain.
+IMPORTANT DISTINCTION:
+- Sufficient means the question can be answered using the
+  retrieved evidence, including a qualified answer.
+- Insufficient means an essential fact requested by the
+  question is genuinely absent from the evidence.
 
-Return ONLY valid JSON in this format:
-{{
-    "sufficient": true,
-    "reason": "Brief explanation"
-}}
+Do not confuse "not enough detail for an exhaustive answer"
+with "not enough evidence to answer the question."
 
-Set sufficient to false if the evidence is inadequate.
+DECISION RULES:
+
+1. Read the entire context before deciding.
+2. Accept direct statements and reasonable paraphrases.
+3. Combine information across multiple retrieved chunks.
+4. Accept aggregate figures when the source provides an
+   aggregate figure rather than separate breakdowns.
+5. Accept qualified answers that explicitly state the
+   limitations of the available evidence.
+6. Do not demand information beyond what the question asks.
+7. Do not reject a question when the context explicitly
+   answers it.
+8. Do not use external knowledge or assumptions.
+9. For multi-part questions, ensure all essential parts
+   are supported.
+10. CONSISTENCY CHECK:
+    Before returning your decision, check whether your
+    explanation itself contains the information requested
+    by the question.
+
+    If your explanation identifies the requested names,
+    numbers, dates, entities or facts from the evidence,
+    you MUST normally classify the evidence as sufficient.
+
+11. Do not reject evidence merely because it does not
+    provide additional details beyond the question.
+
+12. For questions asking "which", "who", or "what",
+    explicitly check whether the requested entities or
+    descriptions appear in the retrieved evidence.
+
+EXAMPLES:
+
+Example 1:
+Question: How many banks and bank branches registered
+shell companies?
+
+Evidence: More than 500 banks, their subsidiaries and
+branches registered nearly 15,600 shell companies.
+
+Decision:
+{{"sufficient": true, "reason": "The context provides the
+aggregate number of banks, subsidiaries and branches."}}
+
+Example 2:
+Question: Why did the firm try to identify clients after
+the leak?
+
+Evidence: Employees contacted banks, accountants and
+lawyers who introduced clients, trying to fill gaps in
+client records after learning of the data breach.
+
+Decision:
+{{"sufficient": true, "reason": "The context explains that
+the firm was trying to fill gaps in client records."}}
+
+Example 3:
+Question: Does being listed in the Offshore Leaks Database
+prove wrongdoing?
+
+Evidence: Inclusion in the database is not intended to imply
+that a person or entity engaged in illegal or improper conduct.
+
+Decision:
+{{"sufficient": true, "reason": "The context explicitly
+states that database inclusion does not imply wrongdoing."}}
+
+Example 4:
+Question: What was the exact private bank account number
+of a person?
+
+Evidence: The context only mentions that the person was
+connected to an offshore company. No account number
+is provided.
+
+Decision:
+{{"sufficient": false, "reason": "The requested account
+number is absent from the evidence."}}
+
+Example 5:
+
+Question: Which banks are specifically named?
+
+Evidence: The analysis names HSBC, UBS, Société Générale,
+Credit Suisse, Royal Bank of Canada and Commerzbank.
+
+Decision:
+{{"sufficient": true, "reason": "The evidence explicitly
+names six banks."}}
+
+Now evaluate the actual question and evidence.
 
 QUESTION:
 {question}
 
 RETRIEVED EVIDENCE:
 {context}
+
+Return ONLY valid JSON with exactly these fields:
+{{
+    "sufficient": true,
+    "reason": "Brief explanation based only on the evidence"
+}}
+
+The sufficient field must be a Boolean, not a string.
 """
 
     payload = {
-        "model": MODEL_NAME,
+        "model": model_name or EVALUATOR_MODEL,
         "messages": [
             {
                 "role": "user",
@@ -162,6 +258,7 @@ RETRIEVED EVIDENCE:
             "temperature": 0
         }
     }
+    print(f"\nEvidence evaluator: {EVALUATOR_MODEL}")
 
     try:
         response = requests.post(
@@ -181,25 +278,49 @@ RETRIEVED EVIDENCE:
 
         reason = decision.get("reason", "")
 
+        if not isinstance(reason, str):
+            return False, "Invalid evidence evaluation."
+
         return sufficient, reason
 
-    except (requests.exceptions.RequestException,
-            json.JSONDecodeError,
-            KeyError,
-            TypeError):
+    except (
+        requests.exceptions.RequestException,
+        json.JSONDecodeError,
+        KeyError,
+        TypeError
+    ):
         return False, "Evidence evaluation failed."
 
 
-def generate_answer(question, retrieved_chunks):
-    """Generate an answer grounded in retrieved evidence."""
+
+def generate_answer(question, retrieved_chunks, return_details=False):
+    """Generate an answer grounded in retrieved evidence.
+
+    By default, returns an answer string.
+    If return_details=True, returns diagnostic information too.
+    """
+
+    def package_result(answer, sufficient, reason):
+        details = {
+            "answer": answer,
+            "evidence_sufficient": sufficient,
+            "evidence_reason": reason
+        }
+
+        return details if return_details else answer
 
     if not retrieved_chunks:
-        return "I couldn't find sufficient information in the provided documents."
+        return package_result(
+            "I couldn't find sufficient information in the provided documents.",
+            False,
+            "No chunks were retrieved for this question."
+        )
 
     context = build_context(retrieved_chunks)
+
     sufficient, reason = check_evidence_sufficiency(
-    question,
-    context
+        question,
+        context
     )
 
     print("\nEVIDENCE SUFFICIENCY CHECK:")
@@ -207,10 +328,12 @@ def generate_answer(question, retrieved_chunks):
     print("Reason:", reason)
 
     if not sufficient:
-        return (
-        "I couldn't find sufficient information in the "
-        "provided documents to answer this question."
+        return package_result(
+            "I couldn't find sufficient information in the provided documents to answer this question.",
+            sufficient,
+            reason
         )
+
     system_prompt = """
 You are an evidence-based research assistant.
 
@@ -247,7 +370,7 @@ Provide an answer supported by the context. Include source citations.
 """
 
     payload = {
-        "model": MODEL_NAME,
+        "model": GENERATOR_MODEL,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}
@@ -257,7 +380,7 @@ Provide an answer supported by the context. Include source citations.
             "temperature": 0.1
         }
     }
-
+    print(f"\nAnswer generator: {GENERATOR_MODEL}")
     try:
         response = requests.post(
             OLLAMA_URL,
@@ -278,7 +401,22 @@ Provide an answer supported by the context. Include source citations.
             for chunk in retrieved_chunks
         })
 
-        return validate_citations(answer, retrieved_chunks)
+        validated_answer = validate_citations(
+            answer,
+            retrieved_chunks
+        )
+
+        return package_result(
+            validated_answer,
+            sufficient,
+            reason
+        )
 
     except requests.exceptions.RequestException as error:
-        return f"Error communicating with Ollama: {error}"
+        error_answer = f"Error communicating with Ollama: {error}"
+
+        return package_result(
+            error_answer,
+            sufficient,
+            reason
+        )

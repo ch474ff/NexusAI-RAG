@@ -1,0 +1,3 @@
+﻿question_id,question,retrieved_document_ids,3B_sufficient,3B_reason,3B_time,7B_sufficient,7B_reason,7B_time
+Q07,Which banks are specifically named in the bank-registration analysis?,doc005;doc006,True,"The evidence specifically names HSBC, UBS, Société Générale, Credit Suisse, Royal Bank of Canada and Commerzbank in the analysis of banks and shell companies in the Panama Papers.",21.26,True,"The evidence explicitly names HSBC, UBS, Société Générale, Credit Suisse, Royal Bank of Canada, and Commerzbank.",57.24
+Q15,What exact bank account number did Wintris use?,doc007;doc005,False,The evidence does not contain any specific bank account number used by Wintris.,11.81,False,The requested bank account number is absent from the evidence.,23.25
