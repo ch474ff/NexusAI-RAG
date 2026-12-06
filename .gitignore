@@ -1,0 +1,19 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+
+# Generated vector database
+vector_store/
+
+# Generated intermediate data
+data/chunks.jsonl
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
