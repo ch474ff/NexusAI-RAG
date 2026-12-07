@@ -1,10 +1,11 @@
 # NexusAI — Evidence-Based AI Research Assistant
 
-An end-to-end Retrieval-Augmented Generation (RAG) system that answers questions using a curated Panama Papers / ICIJ research corpus. NexusAI combines semantic search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), and locally hosted LLMs to generate evidence-grounded answers with document citations.
+An end-to-end Retrieval-Augmented Generation (RAG) system that answers questions using a curated Panama Papers / ICIJ research corpus. NexusAI combines query classification, semantic search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), and locally hosted LLMs to generate evidence-grounded answers with document citations.
 
 The system is designed to prioritize **factual grounding, source attribution, and reliable abstention** over generating an answer when sufficient evidence is unavailable.
 
 ---
+
 ## 🎥 Project Demo
 
 [Watch the NexusAI-RAG Demo](https://drive.google.com/file/d/1PdIzlZUocn8fWo_b3XDENR5zslZdyZkE/view?usp=sharing)
@@ -12,18 +13,22 @@ The system is designed to prioritize **factual grounding, source attribution, an
 This demo demonstrates NexusAI-RAG working with three questions across three different query categories.
 
 ---
+
 ## Features
 
 - **Document ingestion:** Extracts, cleans, and chunks research documents while preserving metadata.
+- **Query classification:** Classifies incoming questions as relevant, irrelevant, or ambiguous before retrieval.
 - **Semantic retrieval:** Uses Sentence Transformers to generate document embeddings.
 - **Vector database:** Stores and searches embeddings using ChromaDB.
 - **Keyword retrieval:** Uses BM25 to identify relevant documents through lexical matching.
 - **Hybrid search:** Combines semantic and BM25 rankings using Reciprocal Rank Fusion.
+- **Cross-encoder reranking:** Experiments with reranking retrieved candidates to improve relevance and ranking quality.
 - **Evidence evaluation:** Uses an LLM to assess whether retrieved information is sufficient to answer a question.
 - **Grounded generation:** Generates answers using retrieved evidence rather than unrestricted model knowledge.
 - **Citation validation:** Checks whether generated citations refer to retrieved documents.
 - **Abstention:** Refuses to answer when the available evidence is insufficient.
 - **Interactive interface:** Provides a Streamlit-based interface for asking questions and inspecting retrieved evidence.
+- **Retrieval experiments:** Compares embedding models, chunk sizes, overlap configurations, and reranking strategies.
 
 ---
 
@@ -40,39 +45,50 @@ This demo demonstrates NexusAI-RAG working with three questions across three dif
              USER QUESTION
                     |
                     v
-           HYBRID RETRIEVER
-             /          \
-            v            v
-     SEMANTIC SEARCH   BM25 SEARCH
-            \            /
-             \          /
-              v        v
-          RECIPROCAL RANK
-             FUSION
-                 |
-                 v
-          TOP-K DOCUMENTS
-                 |
-                 v
-         EVIDENCE EVALUATOR
-           (Qwen 2.5 7B)
-                 |
-           +-----+-----+
-           |           |
-       Sufficient   Insufficient
-           |           |
-           v           v
-      ANSWER       ABSTENTION
+            QUERY CLASSIFIER
+             (Qwen 2.5 7B)
+                    |
+          +---------+---------+
+          |         |         |
+       Relevant  Ambiguous  Irrelevant
+          |         |         |
+          v         v         v
+       RETRIEVAL  CLARIFICATION  REJECT
+          |
+          v
+       HYBRID RETRIEVER
+          /          \
+         v            v
+  SEMANTIC SEARCH   BM25 SEARCH
+         \            /
+          \          /
+           v        v
+        RECIPROCAL RANK
+            FUSION
+               |
+               v
+        TOP-K DOCUMENTS
+               |
+               v
+        EVIDENCE EVALUATOR
+          (Qwen 2.5 7B)
+               |
+          +----+----+
+          |         |
+      Sufficient  Insufficient
+          |         |
+          v         v
+       ANSWER   ABSTENTION
       GENERATION
      (Qwen 2.5 3B)
-           |
-           v
+          |
+          v
     CITATION VALIDATION
-           |
-           v
+          |
+          v
       FINAL RESPONSE
-           |
-           v
+          |
+          v
        STREAMLIT UI
 ```
 
@@ -83,13 +99,18 @@ This demo demonstrates NexusAI-RAG working with three questions across three dif
 | Programming language | Python |
 | Frontend | Streamlit |
 | Embedding model | `all-MiniLM-L6-v2` |
+| Experimental embedding model | `all-mpnet-base-v2` |
 | Vector database | ChromaDB |
 | Semantic retrieval | Sentence Transformers |
 | Keyword retrieval | BM25 |
 | Ranking fusion | Reciprocal Rank Fusion |
+| Reranking | Cross-Encoder |
+| Query classifier | Qwen 2.5 7B Instruct |
 | Evidence evaluator | Qwen 2.5 7B Instruct |
 | Answer generator | Qwen 2.5 3B Instruct |
 | Local LLM runtime | Ollama |
+| Data processing | Pandas, NumPy |
+| Testing | Pytest |
 
 ---
 
@@ -111,17 +132,30 @@ NexusAI-RAG/
 │   ├── embed_store.py
 │   ├── retriever.py
 │   ├── hybrid_retriever.py
-│   └── generator.py
+│   ├── generator.py
+│   └── query_classifier.py
 │
 ├── evaluation/
 │   ├── __init__.py
 │   ├── evaluate_retrieval.py
 │   ├── evaluate_pipeline.py
 │   ├── diagnose_abstentions.py
-│   ├── llm_comparison.csv
-│   └── pipeline_results.csv
+│   ├── evaluate_query_categories.py
+│   ├── evaluate_classifier.py
+│   ├── experiment_embeddings.py
+│   ├── experiment_chunking.py
+│   ├── experiment_reranking.py
+│   ├── query_categories.csv
+│   ├── embedding_model_results.csv
+│   ├── chunking_results.csv
+│   ├── reranking_results.csv
+│   └── *_summary.csv
 │
 ├── tests/
+│   ├── test_abstention.py
+│   ├── test_answerable.py
+│   ├── test_generator.py
+│   └── test_query_classifier.py
 │
 ├── vector_store/
 │
@@ -141,7 +175,7 @@ Generated files such as the vector database and chunked data are created locally
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/ch474ff/NexusAI-RAG.git
 cd NexusAI-RAG
 ```
 
@@ -212,6 +246,24 @@ Open the local URL displayed in the terminal, usually:
 
 ---
 
+## Query Classification
+
+Before retrieving documents, NexusAI classifies the user's question into one of three categories using Qwen 2.5 7B Instruct.
+
+| Category | Expected Behaviour |
+|---|---|
+| Relevant | Proceed to hybrid retrieval |
+| Ambiguous | Ask the user for clarification |
+| Irrelevant | Reject the query as outside the corpus scope |
+
+The classifier distinguishes between query relevance and evidence availability.
+
+For example, a question asking for an exact private bank account number is still relevant to the Panama Papers domain, even if the corpus does not contain that information. Such a question proceeds to retrieval and is subsequently handled by the evidence evaluator.
+
+This separation prevents the classifier from confusing an unanswerable question with an irrelevant one.
+
+---
+
 ## Retrieval Methodology
 
 NexusAI uses hybrid retrieval to combine the strengths of semantic and lexical search.
@@ -239,6 +291,20 @@ Where:
 - \(k\) is a ranking constant, set to 60.
 
 This allows semantic and keyword retrieval results to contribute to a unified ranking.
+
+### Cross-Encoder Reranking
+
+An additional experiment evaluates a cross-encoder reranking stage.
+
+Instead of relying only on the initial hybrid ranking, the cross-encoder evaluates query-document relevance for the retrieved candidate chunks and reorders them.
+
+The experiment uses:
+
+- Candidate pool: 10 chunks.
+- Reranking model: `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+- Final output: Top 3 unique documents.
+
+The objective is to improve the ordering of relevant evidence before passing it to the generation pipeline.
 
 ---
 
@@ -304,15 +370,69 @@ The system was evaluated using a benchmark of 33 questions:
 - 29 answerable questions.
 - 4 unanswerable questions.
 
-### Retrieval Performance
+### 1. Retrieval Performance
 
-| Metric | Result |
+Baseline comparison between semantic, BM25, and hybrid retrieval on the 29 answerable questions:
+
+| Metric | Semantic | BM25 | Hybrid |
+|---|---:|---:|---:|
+| Precision@3 | 0.4253 | 0.3793 | **0.4483** |
+| Recall@3 | 0.7759 | 0.7069 | **0.7931** |
+| MRR | **0.7989** | 0.7816 | 0.7874 |
+
+Hybrid retrieval achieved the highest Precision@3 and Recall@3 among the three approaches.
+
+### 2. Embedding Model Experiment
+
+Compared two embedding models under the same baseline chunking configuration (800 characters with 120-character overlap).
+
+| Metric | MiniLM | MPNet |
+|---|---:|---:|
+| Precision@3 | 0.4253 | **0.4368** |
+| Recall@3 | 0.7759 | **0.8276** |
+| MRR | 0.7989 | **0.8908** |
+| Embedding generation time | **0.81 s** | 4.18 s |
+| Average query latency | **0.0097 s** | 0.0248 s |
+
+MPNet achieved better retrieval quality on this dataset, while MiniLM was faster and lighter.
+
+### 3. Chunk Size and Overlap Experiment
+
+Compared three chunk-size and overlap configurations using MiniLM embeddings.
+
+| Configuration | Number of chunks | Precision@3 | Recall@3 | MRR |
+|---|---:|---:|---:|---:|
+| 400 / 60 | 130 | 0.3563 | 0.6667 | 0.7184 |
+| 800 / 120 | 60 | 0.4253 | 0.7759 | 0.7989 |
+| 1200 / 180 | 47 | **0.4368** | **0.8161** | **0.8103** |
+
+The 1200/180 configuration achieved the best retrieval metrics in this experiment.
+
+*Experimental caveat: the candidate retrieval pool was fixed at 60, but the configurations had different total numbers of chunks. Therefore, candidate-pool coverage was not identical.*
+
+### 4. Cross-Encoder Reranking Experiment
+
+Evaluated cross-encoder reranking against a hybrid retrieval baseline using the same candidate pool.
+
+| Metric | Hybrid Baseline | Reranked |
+|---|---:|---:|
+| Precision@3 | 0.4598 | **0.4828** |
+| Recall@3 | 0.8276 | **0.8793** |
+| MRR | 0.7816 | **0.9310** |
+
+The reranking experiment improved all three reported aggregate retrieval metrics.
+
+**Latency:**
+
+| Stage | Average latency |
 |---|---:|
-| Precision@3 | 45.98% |
-| Recall@3 | 82.76% |
-| Mean Reciprocal Rank | 79.89% |
+| Hybrid retrieval | 0.0131 s |
+| Reranking | 0.1302 s |
+| Combined | 0.1433 s |
 
-### End-to-End Pipeline Performance
+These results apply to the specific candidate-pool configuration used in this experiment and should be compared within that experiment's evaluation protocol.
+
+### 5. End-to-End Pipeline Performance
 
 | Metric | Result |
 |---|---:|
@@ -320,9 +440,28 @@ The system was evaluated using a benchmark of 33 questions:
 | Unanswerable questions correctly rejected | 4 / 4 |
 | False abstentions | 4 |
 | Generated answers passing citation validation | 25 / 25 |
+| Generation errors | 0 |
 | Average response time | 34.62 seconds |
 
 *Citation validation is mechanical: it verifies that cited document IDs belong to the retrieved evidence. It does not independently establish that every claim is supported by its cited source.*
+
+### 6. Query Category Evaluation
+
+In addition to the original 33-question benchmark, five irrelevant and five ambiguous queries were used to examine how the system handles queries outside the normal answerable-question workflow.
+
+**Irrelevant queries:**
+
+- 5 / 5 correctly rejected.
+
+**Ambiguous queries:**
+
+- 4 generated answers.
+- 1 abstained.
+- 0 clarification requests detected.
+
+This experiment exposed the need for a dedicated query-classification stage. The classifier was subsequently implemented to distinguish ambiguous queries from relevant but unanswerable queries.
+
+A separate full benchmark evaluation of the classifier is available as an evaluation script; its final accuracy results should be reported once that experiment has been run.
 
 ---
 
@@ -349,19 +488,4 @@ Question:
 Expected behaviour: the system abstains rather than inventing an answer.
 
 ---
-
-## Limitations
-
-- Answers are limited by the coverage and quality of the supplied research corpus.
-- Retrieval can miss relevant evidence even when it exists in the dataset.
-- LLM-based evidence evaluation can incorrectly accept or reject evidence.
-- Citation validation checks document membership, not semantic correctness.
-- Local inference performance depends on available hardware.
-- An offshore entity's appearance in the corpus does not, by itself, establish wrongdoing.
-
----
-
-
-
-
 
