@@ -5,7 +5,13 @@ An end-to-end Retrieval-Augmented Generation (RAG) system that answers questions
 The system is designed to prioritize **factual grounding, source attribution, and reliable abstention** over generating an answer when sufficient evidence is unavailable.
 
 ---
+## 🎥 Project Demo
 
+[Watch the NexusAI-RAG Demo](https://drive.google.com/file/d/1PdIzlZUocn8fWo_b3XDENR5zslZdyZkE/view?usp=sharing)
+
+This demo demonstrates NexusAI-RAG working with three questions across three different query categories.
+
+---
 ## Features
 
 - **Document ingestion:** Extracts, cleans, and chunks research documents while preserving metadata.
