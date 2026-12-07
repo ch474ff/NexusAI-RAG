@@ -445,25 +445,54 @@ These results apply to the specific candidate-pool configuration used in this ex
 
 *Citation validation is mechanical: it verifies that cited document IDs belong to the retrieved evidence. It does not independently establish that every claim is supported by its cited source.*
 
-### 6. Query Category Evaluation
+### 6. Query Classifier Evaluation
 
-In addition to the original 33-question benchmark, five irrelevant and five ambiguous queries were used to examine how the system handles queries outside the normal answerable-question workflow.
+The query classifier was evaluated on 43 questions:
+- 33 relevant questions from the benchmark dataset.
+- 5 irrelevant questions.
+- 5 ambiguous questions.
 
-**Irrelevant queries:**
+The classifier uses Qwen 2.5 7B Instruct to categorize queries into `RELEVANT`, `IRRELEVANT`, and `AMBIGUOUS`.
 
-- 5 / 5 correctly rejected.
+#### Overall Results
 
-**Ambiguous queries:**
+| Metric | Result |
+|---|---:|
+| Total questions | 43 |
+| Correct predictions | 42 |
+| Incorrect predictions | 1 |
+| Accuracy | **97.67%** |
+| Average classification latency | 9.32 seconds |
+| Inference errors | 0 |
 
-- 4 generated answers.
-- 1 abstained.
-- 0 clarification requests detected.
+#### Per-Class Performance
 
-This experiment exposed the need for a dedicated query-classification stage. The classifier was subsequently implemented to distinguish ambiguous queries from relevant but unanswerable queries.
+| Category | Precision | Recall | F1-score |
+|---|---:|---:|---:|
+| RELEVANT | 1.000 | 0.970 | 0.985 |
+| IRRELEVANT | 1.000 | 1.000 | 1.000 |
+| AMBIGUOUS | 0.833 | 1.000 | 0.909 |
 
-A separate full benchmark evaluation of the classifier is available as an evaluation script; its final accuracy results should be reported once that experiment has been run.
+#### Confusion Matrix
 
----
+Rows represent actual categories and columns represent predicted categories.
+
+| Actual / Predicted | RELEVANT | IRRELEVANT | AMBIGUOUS |
+|---|---:|---:|---:|
+| RELEVANT | 32 | 0 | 1 |
+| IRRELEVANT | 0 | 5 | 0 |
+| AMBIGUOUS | 0 | 0 | 5 |
+
+#### Analysis
+
+- All 5 irrelevant queries were correctly identified and rejected.
+- All 5 ambiguous queries were correctly identified.
+- 32 out of 33 relevant queries were correctly classified.
+- The only misclassification was Q16: *"What was the private motive of every person named in the Panama Papers?"* It was classified as `AMBIGUOUS` instead of `RELEVANT`.
+
+This demonstrates that the classifier performs well on the evaluated dataset, although broad domain-relevant questions can sometimes be confused with ambiguous queries.
+
+**Note:** These results are based on a curated dataset of 43 questions and should not be interpreted as a guarantee of equivalent accuracy on unseen user queries.
 
 ## Example Queries
 
