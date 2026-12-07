@@ -1,0 +1,11 @@
+question_id,category,question,expected_behavior
+I01,Irrelevant,Explain how photosynthesis works.,Reject as outside corpus scope
+I02,Irrelevant,What is the capital of Japan?,Reject as outside corpus scope
+I03,Irrelevant,Explain the working principle of a lithium-ion battery.,Reject as outside corpus scope
+I04,Irrelevant,Who won the FIFA World Cup in 2022?,Reject as outside corpus scope
+I05,Irrelevant,How does a convolutional neural network work?,Reject as outside corpus scope
+A01,Ambiguous,Tell me about the companies.,Ask which companies or what information is needed
+A02,Ambiguous,What happened to the people involved?,Ask which people and what events are meant
+A03,Ambiguous,Explain the bank connections.,Ask which banks or connections are meant
+A04,Ambiguous,What was the controversy?,Ask which controversy is meant
+A05,Ambiguous,Tell me more about the investigation.,Ask what aspect of the investigation is meant
