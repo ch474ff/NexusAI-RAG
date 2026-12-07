@@ -213,7 +213,7 @@ def evaluate():
 
     matrix_df = pd.DataFrame(
         matrix,
-        index=CATEGORIES,
+        index=CATEGORIES + ["ERROR"],
         columns=CATEGORIES + ["ERROR"]
     )
 

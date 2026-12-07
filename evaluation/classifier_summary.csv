@@ -1,0 +1,19 @@
+metric,value
+Total queries,43.0
+Correct predictions,42.0
+Incorrect predictions,1.0
+Accuracy,0.9767441860465116
+Average latency (seconds),9.319412364516147
+Total errors,0.0
+RELEVANT precision,1.0
+RELEVANT recall,0.9696969696969697
+RELEVANT F1-score,0.9846153846153847
+RELEVANT support,33.0
+IRRELEVANT precision,1.0
+IRRELEVANT recall,1.0
+IRRELEVANT F1-score,1.0
+IRRELEVANT support,5.0
+AMBIGUOUS precision,0.8333333333333334
+AMBIGUOUS recall,1.0
+AMBIGUOUS F1-score,0.9090909090909091
+AMBIGUOUS support,5.0
