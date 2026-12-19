@@ -1,0 +1,4 @@
+Company Beta is a consulting company.
+Bob is a project manager at Company Beta.
+Company Beta sponsors Project Phoenix.
+Alice and Bob collaborated on Project Phoenix.

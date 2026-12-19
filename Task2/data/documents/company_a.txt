@@ -1,0 +1,3 @@
+Company Alpha was founded in 2015.
+Alice is a senior software engineer at Company Alpha.
+Company Alpha is developing a project called Phoenix.

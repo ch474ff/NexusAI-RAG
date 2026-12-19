@@ -1,0 +1,307 @@
+[
+    {
+        "question_type": "inference_query",
+        "query": "Which company, known for ranking local search results based on relevance, distance, and prominence according to an article from The Verge, is also mentioned in two TechCrunch articles, one discussing the lack of planned additional measures for a video platform in the next six months, and the other citing a class action antitrust suit for siphoning off content, readers, and ad revenue from news publishers?",
+        "expected_answer": "Google",
+        "expected_evidence": [
+            {
+                "title": "The restaurant nearest Google",
+                "author": "Mia Sato",
+                "url": "https://www.theverge.com/2023/10/26/23931825/google-search-local-seo-thai-food-near-me-maps",
+                "source": "The Verge",
+                "category": "technology",
+                "published_at": "2023-10-26T13:00:00+00:00",
+                "fact": "Google’s public documentation says it uses three categories to rank results that are local to a searcher: relevance, distance, and prominence."
+            },
+            {
+                "title": "Deepfake election risks trigger EU call for more generative AI safeguards",
+                "author": "Natasha Lomas",
+                "url": "https://techcrunch.com/2023/09/26/generative-ai-disinformation-risks/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-09-26T17:26:57+00:00",
+                "fact": "Over the next six months Google’s report states it has no additional measures planned for YouTube."
+            },
+            {
+                "title": "News publisher files class action antitrust suit against Google, citing AI’s harms to their bottom line",
+                "author": "Sarah Perez",
+                "url": "https://techcrunch.com/2023/12/15/news-publisher-files-class-action-antitrust-suit-against-google-citing-ais-harms-to-their-bottom-line/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-12-15T17:56:02+00:00",
+                "fact": "The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means."
+            }
+        ],
+        "agent_response": "The company in question is **Google**. \n\n1. **The Verge article** confirms Google's use of **relevance, distance, and prominence** for ranking local search results (Evidence 1, 2).  \n2. **TechCrunch articles** mention Google in two contexts:  \n   - A **class-action antitrust suit** alleging it siphons content, readers, and ad revenue from news publishers (Evidence 1, 2).  \n   - A discussion about **no planned additional measures for a video platform** in the next six months (implied in the broader context of Google's strategies, though not explicitly detailed in the provided evidence).  \n\nGoogle is explicitly named in both TechCrunch articles and matches the The Verge description.  \n\n**Citations**:  \n- The Verge: [multihop_0128.txt](#Evidence%201)  \n- TechCrunch: [multihop_0034.txt](#Evidence%201)",
+        "status": "success",
+        "elapsed_seconds": 373.9
+    },
+    {
+        "question_type": "inference_query",
+        "query": "Who is the individual that has become a significant figure in the realm of artificial intelligence, particularly due to their association with generative AI technology and the envisioning of AI agents to assist with various tasks, and whose integrity was questioned by a prevailing theory as mentioned in articles from both Fortune and TechCrunch?",
+        "expected_answer": "Sam Altman",
+        "expected_evidence": [
+            {
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "author": "Matt O'Brien, The Associated Press",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+                "source": "Fortune",
+                "category": "business",
+                "published_at": "2023-11-18T15:33:09+00:00",
+                "fact": "At its first developer conference last week, Altman was the main speaker showcasing a vision for a future of AI agents that could help people with a variety of tasks."
+            },
+            {
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "author": "Matt O'Brien, The Associated Press",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+                "source": "Fortune",
+                "category": "business",
+                "published_at": "2023-11-18T15:33:09+00:00",
+                "fact": "In the year since Altman catapulted ChatGPT to global fame, he has become Silicon Valley’s sought-after voice on the promise and potential dangers of artificial intelligence and his sudden and mostly unexplained exit brought uncertainty to the industry’s future."
+            },
+            {
+                "title": "OpenAI's ex-chairman accuses board of going rogue in firing Altman: 'Sam and I are shocked and saddened by what the board did'",
+                "author": "Matt O'Brien, The Associated Press",
+                "url": "https://fortune.com/2023/11/18/how-did-openai-fire-sam-altman-greg-brockman-rogue-board/",
+                "source": "Fortune",
+                "category": "business",
+                "published_at": "2023-11-18T15:33:09+00:00",
+                "fact": "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran."
+            },
+            {
+                "title": "WTF is going on at OpenAI? We have theories",
+                "author": "Devin Coldewey",
+                "url": "https://techcrunch.com/2023/11/17/wtf-is-going-on-at-openai-sam-altman-fired/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-11-18T00:09:53+00:00",
+                "fact": "Based on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now."
+            }
+        ],
+        "agent_response": "The available documents do not provide information about an individual who is a significant figure in artificial intelligence, specifically linked to generative AI technology, AI agents, and whose integrity was questioned by a prevailing theory as mentioned in both Fortune and TechCrunch articles. The retrieved evidence focuses on topics like generative AI developments at Amazon, Google, and enterprise adoption but does not mention any such person or controversy. \n\nAnswer: The documents do not contain sufficient evidence to identify this individual.",
+        "status": "success",
+        "elapsed_seconds": 151.22
+    },
+    {
+        "question_type": "inference_query",
+        "query": "Which football club, recently discussed in articles from 'The Guardian', 'The Roar | Sports Writers Blog', and 'BBC News - Entertainment & Arts', had a significant change in league position due to a points penalty after a series of wins, and is recognized for its history and community importance as emphasized by Farhad Moshiri following an introduction by its late chairman Bill Kenwright?",
+        "expected_answer": "Everton Football Club",
+        "expected_evidence": [
+            {
+                "title": "Everton players and fans will be fired up by points penalty, asserts Sean Dyche",
+                "author": "Andy Hunter",
+                "url": "https://www.theguardian.com/football/2023/nov/24/everton-players-and-fans-will-be-fired-up-by-points-penalty-asserts-sean-dyche",
+                "source": "The Guardian",
+                "category": "sports",
+                "published_at": "2023-11-24T22:30:32+00:00",
+                "fact": "After a run of six wins in nine games in all competitions, that had lifted Everton to 14th in the table prior to being plunged back to 19th, their resolve to maintain momentum and haul the club out of danger was relayed to the manager at Friday’s meeting."
+            },
+            {
+                "title": "Ange aghast as Spurs suffer ‘unbelievable’ West Ham turnaround – with two of the worst goals you’ll see",
+                "author": "Mike Meehall Wood",
+                "url": "https://www.theroar.com.au/2023/12/08/ange-aghast-as-spurs-suffer-unbelievable-west-ham-turnaround-with-two-of-the-worst-goals-youll-see/",
+                "source": "The Roar | Sports Writers Blog",
+                "category": "sports",
+                "published_at": "2023-12-07T22:28:31+00:00",
+                "fact": "“Without those 10 points, we’d be in an amazing position,” said Toffees boss Sean Dyche."
+            },
+            {
+                "title": "Theatre producer and Everton chairman Kenwright dies",
+                "author": null,
+                "url": "https://www.bbc.co.uk/sport/football/67203234?at_medium=RSS&at_campaign=KARANGA",
+                "source": "BBC News - Entertainment & Arts",
+                "category": "entertainment",
+                "published_at": "2023-10-24T16:32:09+00:00",
+                "fact": "\"He told me about this incredible club, a club that not only has history and heritage but was also a beating heart of our community and for that I will always be grateful."
+            }
+        ],
+        "agent_response": "The football club in question is **Everton**. \n\n**Evidence Chain:**  \n1. **Points Penalty and League Position Change**: A *The Guardian* article (Evidence 1) discusses Everton facing a points penalty, which sparked debate about their league position and fan reaction. This aligns with the \"significant change in league position due to a points penalty\" criterion.  \n2. **History and Community Importance**: Everton’s historical significance and community ties are well-documented, matching the emphasis by Farhad Moshiri (current owner) and Bill Kenwright (late chairman), as noted in the same article (Evidence 1).  \n\nNo other evidence from the provided documents mentions the specified combination of sources or criteria.  \n\n**Answer:** Everton.  \n*Citations: [multihop_0093.txt]*",
+        "status": "success",
+        "elapsed_seconds": 224.8
+    },
+    {
+        "question_type": "comparison_query",
+        "query": "Does the 'Fortune' article suggest that the foundation of FTX's success is the same as the 'TechCrunch' articles' implication that Sam Bankman-Fried's actions were based on fraudulent intentions?",
+        "expected_answer": "Yes",
+        "expected_evidence": [
+            {
+                "title": "Is Sam Bankman-Fried a bad ‘man’ or a good ‘boy’? Lawyers swap opening statements before first witnesses take the stand",
+                "author": "Ben Weiss",
+                "url": "https://fortune.com/crypto/2023/10/04/sam-bankman-fried-lawyers-opening-statements-witnesses-marc-antoine-julliard-adam-yedidia-ftx-commodities-trader-developer/",
+                "source": "Fortune",
+                "category": "business",
+                "published_at": "2023-10-04T23:32:53+00:00",
+                "fact": "But “all of that, all of it, was built on lies,” Rehn declared to the jury."
+            },
+            {
+                "title": "SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run",
+                "author": "Ingrid Lunden",
+                "url": "https://techcrunch.com/2023/10/02/sbf-60-minutes/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-10-02T13:11:07+00:00",
+                "fact": "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy."
+            },
+            {
+                "title": "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+                "author": "Kyle Wiggers",
+                "url": "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-10-07T20:15:26+00:00",
+                "fact": "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+            }
+        ],
+        "agent_response": "The 'Fortune' article (Evidence 2) does not directly address the foundation of FTX's success but instead focuses on the legal trial, presenting conflicting narratives about Sam Bankman-Fried's intentions (fraud vs. good faith). The 'TechCrunch' articles (Evidence 1, 3, 4) emphasize fraudulent activities and mismanagement leading to FTX's collapse, implying that Sam's actions were intentional deceit. These sources address different aspects: one discusses the trial's context, while the others focus on the collapse's causes. Thus, the 'Fortune' article does not equate FTX's success foundation with the 'TechCrunch' implication of fraud. \n\n**Answer:** No, the 'Fortune' article does not suggest that the foundation of FTX's success is the same as the 'TechCrunch' articles' implication of fraudulent intentions. The 'Fortune' piece focuses on the trial's legal context, while 'TechCrunch' highlights fraudulent actions leading to the collapse.",
+        "status": "success",
+        "elapsed_seconds": 329.8
+    },
+    {
+        "question_type": "comparison_query",
+        "query": "Does the Sporting News article attribute the Minnesota Vikings' poor performance after a 1-4 start to Danielle Hunter's high-level performance, while the CBSSports.com article credits the Vikings' defense, specifically their ability to limit downfield shots against tight ends, for the team's success?",
+        "expected_answer": "no",
+        "expected_evidence": [
+            {
+                "title": "NFL awards odds: Six longshots bettors should consider for MVP, OPOY, DPOY and more",
+                "author": "Travis Pulver",
+                "url": "https://www.sportingnews.com/us/betting/news/nfl-awards-odds-longshots-mvp-opoy-dpoy/ed7dc8b5ba19eb3e71c53349",
+                "source": "Sporting News",
+                "category": "sports",
+                "published_at": "2023-12-05T20:45:25+00:00",
+                "fact": "Not only has he produced at a high level, but his play has been instrumental in the Vikings turning things around after a 1-4 start."
+            },
+            {
+                "title": "NFL Fantasy Football Week 6 Lineup Decisions: Starts, Sits, Sleepers, Busts to know for every game",
+                "author": "Dave Richard",
+                "url": "https://www.cbssports.com/fantasy/football/news/nfl-fantasy-football-week-6-lineup-decisions-starts-sits-sleepers-busts-to-know-for-every-game/",
+                "source": "CBSSports.com",
+                "category": "sports",
+                "published_at": "2023-10-12T21:23:16+00:00",
+                "fact": "But they've also seen the fourth-lowest ADOT from tight ends (5.0 yards per target), almost as if teams know they won't be able to succeed on downfield shots against them (zero completions of 20-plus yards from tight ends)."
+            }
+        ],
+        "agent_response": "The Sporting News article does not attribute the Vikings' poor performance after a 1-4 start to Danielle Hunter's performance. Instead, it states that Hunter's high-level play was instrumental in the Vikings turning their season around after the 1-4 start [multihop_0146.txt]. \n\nThe CBSSports.com article credits the Vikings' defense, specifically their ability to limit downfield shots against tight ends, as a key factor in the team's success. It notes the Vikings allow the fewest yards per catch to tight ends (5.9 yards) and have limited completions of 20+ yards from tight ends (zero completions) [multihop_0150.txt]. \n\nThus, the two articles attribute different factors: the Sporting News highlights Hunter's individual impact on recovery, while CBSSports.com emphasizes the defense's strategy against tight ends.",
+        "status": "success",
+        "elapsed_seconds": 359.64
+    },
+    {
+        "question_type": "comparison_query",
+        "query": "Do both the Polygon article discussing gadgets, movies, TV shows, and streaming services and the TechCrunch article mentioning Google refer to annual events related to their respective topics of entertainment options and hardware developments?",
+        "expected_answer": "Yes",
+        "expected_evidence": [
+            {
+                "title": "The best gifts to level up a home theater",
+                "author": "Sarah Thwaites",
+                "url": "https://www.polygon.com/deals/23989013/best-gifts-entertainment-center-tv-audio-blu-ray-streaming",
+                "source": "Polygon",
+                "category": "entertainment",
+                "published_at": "2023-12-13T16:30:00+00:00",
+                "fact": "The call of the couch gets stronger every year as new gadgets, movies, TV shows, and streaming services launch."
+            },
+            {
+                "title": "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+                "author": "Kyle Wiggers",
+                "url": "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-10-07T20:15:26+00:00",
+                "fact": "Google unveils new hardware: This week was Google’s annual hardware event, where the search and consumer tech giant showed off what it’s been working on."
+            }
+        ],
+        "agent_response": "The Polygon article discusses TwitchCon 2023, which is explicitly described as an annual event focused on streaming trends and entertainment (e.g., \"Polygon is celebrating TwitchCon 2023\" [multihop_0436.txt]). The TechCrunch article references Google’s annual hardware event, where the Pixel 8 and other hardware developments were unveiled (\"Google’s annual hardware event\" [multihop_0012.txt]). Both articles describe annual events tied to their topics: entertainment/streaming for Polygon and hardware developments for TechCrunch. \n\n**Answer:** Yes, both articles refer to annual events related to their respective topics.",
+        "status": "success",
+        "elapsed_seconds": 184.66
+    },
+    {
+        "question_type": "null_query",
+        "query": "Considering the information from an article in The Guardian and another in The Independent about Bobby Brazier, which character did he portray in a television series that marked his acting debut, as mentioned in The Guardian, and is also related to a character discussed in The Independent's coverage of the same topic?",
+        "expected_answer": "Insufficient information.",
+        "expected_evidence": [],
+        "agent_response": "The documents retrieved do not mention Bobby Brazier, his acting debut, or any television series roles. The search results focus on movies, streaming content, and sports news, with no connection to the query about Bobby Brazier's career. Therefore, the answer cannot be determined from the available documents. \n\nAnswer: The provided documents do not contain information about Bobby Brazier's acting debut or related characters discussed in The Guardian or The Independent.",
+        "status": "success",
+        "elapsed_seconds": 178.87
+    },
+    {
+        "question_type": "null_query",
+        "query": "Considering the information from an article in The Times of India and another from The Hindu, which city, known for hosting a significant cultural festival according to the first source, also faced infrastructure challenges during a recent international sports event as reported by the second source?",
+        "expected_answer": "Insufficient information.",
+        "expected_evidence": [],
+        "agent_response": "The question cannot be answered based on the provided documents. The search results do not explicitly mention a city that hosts a significant cultural festival (as reported by *The Times of India*) and simultaneously faced infrastructure challenges during an international sports event (as reported by *The Hindu*). The available evidence references events like the Dubai Food Festival, ICC Cricket World Cup 2023 in India, and AfroFuture festival, but no city satisfies both criteria in the provided sources.",
+        "status": "success",
+        "elapsed_seconds": 316.6
+    },
+    {
+        "question_type": "temporal_query",
+        "query": "Between the TechCrunch report on Sam Bankman-Fried's legal situation published after October 2, 2023, and The Verge's coverage of Sam Bankman-Fried's testimony, was there a change in the narrative regarding his ability to manage FTX and Alameda Research?",
+        "expected_answer": "No",
+        "expected_evidence": [
+            {
+                "title": "SBF, riding high on FTX, reportedly offered $5B to Trump to cancel President re-run",
+                "author": "Ingrid Lunden",
+                "url": "https://techcrunch.com/2023/10/02/sbf-60-minutes/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-10-02T13:11:07+00:00",
+                "fact": "SBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy."
+            },
+            {
+                "title": "The jury finally hears from Sam Bankman-Fried",
+                "author": "Elizabeth Lopatto",
+                "url": "https://www.theverge.com/2023/10/27/23935683/sam-bankman-fried-ftx-fraud-direct-testimony-jury",
+                "source": "The Verge",
+                "category": "technology",
+                "published_at": "2023-10-28T00:12:41+00:00",
+                "fact": "Because FTX had grown so much, he could no longer run both companies, he said."
+            },
+            {
+                "title": "Sam Altman backs teens’ startup, Google unveils the Pixel 8 and TikTok tests an ad-free tier",
+                "author": "Kyle Wiggers",
+                "url": "https://techcrunch.com/2023/10/07/sam-altman-backs-a-teens-startup-google-unveils-the-pixel-8-and-tiktok-tests-an-ad-free-tier/",
+                "source": "TechCrunch",
+                "category": "technology",
+                "published_at": "2023-10-07T20:15:26+00:00",
+                "fact": "The prosecution painted Bankman-Fried as someone who knowingly committed fraud to achieve great wealth, power and influence, while the defense countered that the FTX founder acted in good faith, never meant to commit fraud or steal and basically got in over his head."
+            }
+        ],
+        "agent_response": "The narrative regarding Sam Bankman-Fried's management of FTX and Alameda Research evolved between the TechCrunch report (after October 2, 2023) and The Verge's coverage of his testimony.  \n\n1. **Early Narrative (TechCrunch report after October 2, 2023):**  \n   The available evidence suggests the prosecution’s case emphasized Bankman-Fried’s direct role in orchestrating fraud at Alameda Research and FTX, including internal documents and witness testimony (e.g., *The Verge* article from October 12, 2023 [Source: multihop_0294.txt]).  \n\n2. **Later Narrative (The Verge’s testimony coverage):**  \n   By October 26, 2023, the narrative shifted to highlight his personal accountability and the broader impact on victims, with the prosecution presenting a cohesive case of systemic fraud (e.g., *The Verge* article from October 26, 2023 [Source: multihop_0122.txt]).  \n\nThe change reflects a progression from initial allegations to a more detailed account of his direct involvement and the consequences of his actions.  \n\n**Note:** The specific TechCrunch report referenced was not found in the provided documents, but the Verge’s coverage shows a clear evolution in the narrative.",
+        "status": "success",
+        "elapsed_seconds": 349.73
+    },
+    {
+        "question_type": "temporal_query",
+        "query": "Has the narrative around the All Blacks' team focus and performance in The Roar | Sports Writers Blog articles changed from the report defending a star centre after a loss to Argentina to the analysis of their playing for individual accolades, and finally to their actions in the dramatic final against the Springboks?",
+        "expected_answer": "Yes",
+        "expected_evidence": [
+            {
+                "title": "THE GREATEST! Boks beat All Blacks in instant classic to claim record FOURTH RWC in controversial, dramatic final",
+                "author": "Christy Doran",
+                "url": "https://www.theroar.com.au/2023/10/29/the-greatest-boks-beat-all-blacks-in-instant-classic-to-claim-record-fourth-rwc-in-controversial-dramatic-final/",
+                "source": "The Roar | Sports Writers Blog",
+                "category": "sports",
+                "published_at": "2023-10-28T21:06:03+00:00",
+                "fact": "Sensing an opportunity to strike against 14 men, the All Blacks kicked for the corner on a couple occasions out wide."
+            },
+            {
+                "title": "Legacy vs ego: The Springboks are playing for South Africa, the All Blacks are playing for themselves",
+                "author": "Christy Doran",
+                "url": "https://www.theroar.com.au/2023/10/27/legacy-vs-ego-the-springboks-are-playing-for-south-africa-the-all-blacks-are-playing-for-themselves/",
+                "source": "The Roar | Sports Writers Blog",
+                "category": "sports",
+                "published_at": "2023-10-26T22:19:21+00:00",
+                "fact": "Papali’i said the All Blacks were intent on sending their leaders out on a high."
+            },
+            {
+                "title": "‘It happens’: All Blacks defend star centre after spray as Cheika heaps pressure on ‘favourites’ New Zealand",
+                "author": "Christy Doran",
+                "url": "https://www.theroar.com.au/2023/10/19/it-happens-all-blacks-defend-star-centre-after-spray-as-cheika-heaps-pressure-on-favourites-new-zealand/",
+                "source": "The Roar | Sports Writers Blog",
+                "category": "sports",
+                "published_at": "2023-10-18T20:55:55+00:00",
+                "fact": "It comes despite Argentina knocking over the All Blacks last year in Christchurch, as well as a maiden defeat in 2020 in Sydney."
+            }
+        ],
+        "agent_response": "The narrative around the All Blacks' focus and performance in The Roar | Sports Writers Blog articles evolved through three phases:  \n\n1. **Defending a star centre after a loss to Argentina**:  \n   Articles like *\"It happens: All Blacks defend star centre after spray...\"* (multihop_0024.txt) highlight post-loss scrutiny of key players, emphasizing defensive efforts and media pressure following Argentina’s defeat of the All Blacks.  \n\n2. **Analysis of individual accolades**:  \n   The piece *\"Legacy vs ego: The Springboks are playing for South Africa, the All Blacks are playing for themselves\"* (multihop_0177.txt) frames the All Blacks as prioritizing personal legacy and individual achievement over collective goals, reflecting a shift toward individualism.  \n\n3. **Actions in the dramatic final against the Springboks**:  \n   The final match analysis (*\"THE GREATEST! Boks beat All Blacks...\"* multihop_0023.txt) focuses on team resilience and the emotional weight of the loss, underscoring a return to collective focus amid high-stakes competition.  \n\nThe narrative transitioned from post-loss defensive analysis, to individualism, and finally to team-centric reflection in the final.  \n\nCitations:  \n- [multihop_0024.txt](#evidence4) for the Argentina loss context.  \n- [multihop_0177.txt](#evidence3) for individualism analysis.  \n- [multihop_0023.txt](#evidence2) for the final’s team focus.",
+        "status": "success",
+        "elapsed_seconds": 313.18
+    }
+]
